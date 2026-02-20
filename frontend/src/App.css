@@ -1,34 +1,96 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* G-PARC ÉTAT Custom Styles */
+
+/* Sidebar active indicator */
+.sidebar-link {
+  position: relative;
+  transition: background-color 0.2s, color 0.2s;
+}
+.sidebar-link.active {
+  background: rgba(59, 130, 246, 0.1);
+  color: white;
+}
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  background: #3b82f6;
+  border-radius: 0 2px 2px 0;
+}
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Stat card hover */
+.stat-card {
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Table row hover */
+.data-row {
+  transition: background-color 0.15s;
+}
+.data-row:hover {
+  background: rgba(255, 255, 255, 0.03);
 }
 
-.App-link {
-    color: #61dafb;
+/* QR Code badge */
+.qr-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Step indicator */
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.step-circle.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+.step-circle.completed {
+  background: #10b981;
+  color: white;
+}
+.step-circle.pending {
+  background: #27272a;
+  color: #71717a;
+}
+
+/* Login background */
+.login-bg {
+  background: #09090b;
+  position: relative;
+}
+.login-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.08), transparent 60%);
+  pointer-events: none;
 }
