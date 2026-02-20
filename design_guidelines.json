@@ -1,0 +1,119 @@
+{
+  "project_name": "G-PARC ÉTAT",
+  "design_identity": {
+    "theme_name": "Midnight Command",
+    "emotional_tone": "Authoritative, Secure, Precision, Vigilant",
+    "visual_style": "Dark Mode Only, High Contrast, Data-Dense, 'Terminal-Chic' meets 'Modern SaaS'",
+    "core_metaphor": "The Cockpit - A dark, distraction-free environment where data glows.",
+    "language": "fr-FR"
+  },
+  "typography": {
+    "primary_font": "Inter",
+    "heading_font": "Chivo",
+    "mono_font": "JetBrains Mono",
+    "font_installation_command": "npm install @fontsource/chivo @fontsource/jetbrains-mono @fontsource/inter",
+    "usage_rules": {
+      "headings": "font-heading font-bold tracking-tight text-white",
+      "body": "font-sans text-zinc-400",
+      "data_values": "font-mono text-zinc-200 tracking-wide",
+      "license_plates": "font-mono font-bold uppercase border-2 border-white/20 px-2 py-0.5 rounded bg-zinc-900 text-white"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#09090b",
+      "surface": "#18181b",
+      "surface_highlight": "#27272a",
+      "border": "#27272a",
+      "primary": "#3b82f6",
+      "primary_foreground": "#ffffff",
+      "secondary": "#27272a",
+      "accent": "#f59e0b",
+      "destructive": "#ef4444",
+      "success": "#10b981",
+      "info": "#06b6d4"
+    },
+    "semantic_usage": {
+      "alert_critical": "text-red-500 bg-red-500/10 border-red-500/20",
+      "alert_warning": "text-orange-500 bg-orange-500/10 border-orange-500/20",
+      "status_active": "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
+      "status_stored": "text-blue-500 bg-blue-500/10 border-blue-500/20",
+      "vehicle_plate": "bg-white text-black border-black border-2"
+    },
+    "gradients": {
+      "glow_blue": "radial-gradient(circle at center, rgba(59, 130, 246, 0.15), transparent 70%)",
+      "glow_red": "radial-gradient(circle at center, rgba(239, 68, 68, 0.15), transparent 70%)"
+    }
+  },
+  "layout_strategy": {
+    "grid_system": "Bento Grid Mode B (High Density)",
+    "container_width": "max-w-[1920px]",
+    "spacing_scale": "Compact - p-4 for cards, gap-4 for grids. Minimize whitespace to maximize data density.",
+    "sidebar": {
+      "width": "w-64",
+      "style": "Fixed left, border-r border-white/10 bg-zinc-950/95 backdrop-blur-xl"
+    },
+    "header": {
+      "height": "h-16",
+      "style": "Sticky top, border-b border-white/10 bg-zinc-950/80 backdrop-blur-md z-50"
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "bg-zinc-900/50 border border-white/5 hover:border-white/10 transition-colors duration-200 rounded-lg backdrop-blur-sm",
+      "content_padding": "p-5"
+    },
+    "buttons": {
+      "primary": "bg-blue-600 hover:bg-blue-500 text-white font-medium shadow-[0_0_15px_rgba(59,130,246,0.5)] border border-blue-400/20",
+      "secondary": "bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700",
+      "destructive": "bg-red-900/50 hover:bg-red-900/80 text-red-200 border border-red-800",
+      "ghost": "hover:bg-white/5 text-zinc-400 hover:text-white"
+    },
+    "inputs": {
+      "style": "bg-zinc-950/50 border-zinc-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 h-10 text-white placeholder:text-zinc-600 rounded-md"
+    },
+    "tables": {
+      "style": "w-full text-sm",
+      "header": "text-zinc-500 font-medium uppercase tracking-wider text-xs border-b border-zinc-800 pb-3",
+      "row": "border-b border-zinc-800/50 hover:bg-white/5 transition-colors group",
+      "cell": "py-3 text-zinc-300 group-hover:text-white font-mono"
+    }
+  },
+  "visual_enhancers": {
+    "borders": "1px solid rgba(255,255,255,0.08)",
+    "shadows": "None (Flat) or Glow (0 0 20px rgba(Color, 0.2))",
+    "glassmorphism": "backdrop-blur-xl bg-zinc-950/70",
+    "noise_texture": "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E\")"
+  },
+  "motion": {
+    "hover": "transform: translateY(-1px)",
+    "page_transition": "opacity: 0 -> 1, y: 10px -> 0 (0.3s ease-out)",
+    "list_stagger": "0.05s delay per item"
+  },
+  "assets": {
+    "icons_library": "lucide-react",
+    "image_urls": {
+      "vehicle_placeholder": "https://images.pexels.com/photos/19217400/pexels-photo-19217400.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "parking_zone": "https://images.unsplash.com/photo-1752756571275-3e4ee114d047?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHw0fHx1bmRlcmdyb3VuZCUyMHBhcmtpbmclMjBnYXJhZ2UlMjBudW1iZXJlZCUyMHNwb3RzfGVufDB8fHx8MTc3MTU4NDQyNnww&ixlib=rb-4.1.0&q=85",
+      "officer_avatar": "https://images.pexels.com/photos/7714695/pexels-photo-7714695.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "map_placeholder": "https://images.pexels.com/photos/9966011/pexels-photo-9966011.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "instructions_to_main_agent": {
+    "framework_setup": "Ensure Tailwind is configured with the 'dark' selector. Add the custom fonts to `index.css`.",
+    "language_enforcement": "ALL static text must be in French (Français). Use 'Connexion', 'Tableau de Bord', 'Véhicules', 'Alertes', etc.",
+    "data_density": "Do not waste space. This is a pro tool. Use dense tables, small but readable fonts (13px/14px), and utilize the full width of the screen (1920px optimized).",
+    "input_handling": "Since there is no OCR, the 'New Entry' form is the most critical interaction. Make input fields HUGE and clear. Group them logically: 'Information Véhicule', 'Conducteur', 'Motif'.",
+    "charts": "Use Recharts. Style them with the custom palette. Tooltips must be dark with light text.",
+    "navigation": "Sidebar navigation. Active state must have a glowing left border or background highlight.",
+    "universal_rules": [
+      "No generic gradients.",
+      "No center alignment for main content.",
+      "Use `sonner` for all notifications.",
+      "Add `data-testid` to every interactive element.",
+      "Do NOT use 'Inter' for Headings. Use 'Chivo'.",
+      "Ensure contrast ratios are high (WCAG AA).",
+      "Use 'lucide-react' for all icons."
+    ]
+  }
+}
