@@ -12,10 +12,7 @@ import {
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow
 } from "@/components/ui/table";
-import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
-} from "@/components/ui/dropdown-menu";
-import { ArrowLeftRight, Clock, MoreHorizontal, LogOut, RefreshCw, ChevronRight } from "lucide-react";
+import { ArrowLeftRight, Clock, LogOut, RefreshCw, ChevronRight } from "lucide-react";
 
 const STATUS_LABELS = { entree: "Entrée", stocke: "Stocké", en_traitement: "En traitement", valide: "Validé", sorti: "Sorti" };
 const STATUS_COLORS = {
@@ -131,23 +128,16 @@ export default function MouvementsPage() {
                 <TableCell><Badge className={`text-xs border ${STATUS_COLORS[m.statut] || ''}`}>{STATUS_LABELS[m.statut] || m.statut}</Badge></TableCell>
                 <TableCell>
                   {m.statut !== "sorti" && (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-zinc-500 hover:text-white" data-testid={`mouvement-actions-${m.id}`}>
-                          <MoreHorizontal className="w-4 h-4" />
+                    <div className="flex items-center gap-1">
+                      {STATUS_FLOW[m.statut] && (
+                        <Button onClick={() => advanceStatus(m)} size="sm" className="bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-600/20 h-7 text-xs px-2" data-testid={`advance-status-${m.id}`}>
+                          <ChevronRight className="w-3 h-3 mr-1" />{STATUS_LABELS[STATUS_FLOW[m.statut]]}
                         </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-zinc-900 border-zinc-800">
-                        {STATUS_FLOW[m.statut] && (
-                          <DropdownMenuItem onClick={() => advanceStatus(m)} className="gap-2 cursor-pointer text-zinc-300">
-                            <ChevronRight className="w-4 h-4" /> Avancer: {STATUS_LABELS[STATUS_FLOW[m.statut]]}
-                          </DropdownMenuItem>
-                        )}
-                        <DropdownMenuItem onClick={() => setSortieDialog(m)} className="gap-2 cursor-pointer text-red-400 focus:text-red-300 focus:bg-red-500/10">
-                          <LogOut className="w-4 h-4" /> Enregistrer Sortie
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                      )}
+                      <Button onClick={() => setSortieDialog(m)} size="sm" className="bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/20 h-7 text-xs px-2" data-testid={`sortie-btn-${m.id}`}>
+                        <LogOut className="w-3 h-3 mr-1" />Sortie
+                      </Button>
+                    </div>
                   )}
                 </TableCell>
               </TableRow>
